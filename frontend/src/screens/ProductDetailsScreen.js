@@ -1,31 +1,28 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import React, {useContext,useEffect,useState} from "react";
+import {View,Text,Button} from "react-native";
+import CartContext from "../CartContext";
+import {fetchProductById} from "../services/api";
 
-export default function ProductDetailsScreen({ route }) {
-  const { productId } = route.params;
-  const [product, setProduct] = useState(null);
-
-  useEffect(() => {
-    fetch(`http://localhost:5000/api/products/${productId}`)
-      .then(res => res.json())
-      .then(data => setProduct(data))
-      .catch(err => console.error(err));
-  }, [productId]);
-
-  if (!product) return <Text style={styles.loading}>Loading...</Text>;
-
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>{product.name}</Text>
-      <Text style={styles.price}>${product.price.toFixed(2)}</Text>
-      <Button title="Add to Cart" onPress={() => alert('Cart feature coming soon!')} />
-    </View>
-  );
+export default function ProductDetailsScreen({route,navigation}) {
+  const {productId}=route.params;
+  const [,dispatch]=useContext(CartContext);
+  const [product,setProduct]=useState(null);
+  const [failed,setFailed]=useState(false);
+  useEffect(()=>{
+    let active=true;
+    setFailed(false);
+    setProduct(null);
+    fetchProductById(productId).then(item=>{if(active)setProduct(item);})
+      .catch(()=>{if(active)setFailed(true);});
+    return ()=>{active=false;};
+  },[productId]);
+  if (failed) return <Text>Product unavailable. Go back to the catalog.</Text>;
+  if (!product) return <Text>Loading…</Text>;
+  return <View style={{padding:20}}>
+    <Text>{product.name} · ${product.price.toFixed(2)}</Text>
+    <Button title="Add to cart" onPress={()=>{
+      dispatch({product,delta:1});
+      navigation.navigate("Cart");
+    }}/>
+  </View>;
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: '#fff' },
-  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 10 },
-  price: { fontSize: 20, marginBottom: 20 },
-  loading: { marginTop: 20, textAlign: 'center', fontSize: 18 }
-});

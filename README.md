@@ -1,35 +1,11 @@
-# Grocery Delivery Prototype
+# Grocery catalog
 
-A mobile shopping interface paired with an early product API.
+Run the product API locally with sample products. From backend run npm ci, node --test and node server.js --demo. The demo uses fictional prices and no database.
 
-**React Native · Express · MongoDB**
+Try [searching for apples](http://127.0.0.1:5000/api/products?q=apple) or use GET /api/products/:id with a returned identifier. Search accepts literal text. Pagination defaults to 40 products, with limit from 1 to 100 and a zero-based offset. Invalid IDs return 400 and missing products return 404.
 
-## How it works
+For local MongoDB set MONGO_URI and omit --demo. The server binds to loopback. Configure FRONTEND_ORIGIN for a different web client. The mobile application, authentication and checkout are unfinished. No payments or orders are processed.
 
-The mobile entry point delegates to `AppNavigator`. The Express service exposes the product routes under `/api/products` and expects a MongoDB connection.
+## Cart demo
 
-## Run locally
-
-Use Node.js and an isolated MongoDB database. Configure `MONGO_URI` in the backend environment. The development API defaults to port 5000.
-
-```powershell
-cd backend
-npm ci
-npm start
-```
-
-In a second terminal, start at the repository root.
-
-```powershell
-cd frontend
-npm ci
-npm start
-```
-
-## What to check
-
-Inspect the product routes and navigation before attempting a device build. The mobile workspace also needs a compatible React Native toolchain.
-
-## Scope and limitations
-
-Authentication, payment and mobile configuration files include placeholders. Treat the checkout path as unfinished and keep real payment details out of the demo.
+From frontend run node --test cart.test.js. Quantity changes update the subtotal in cents and removing the last unit drops the line. Closing the app clears the cart. The mobile screens require a React Native host. For an Android emulator use adb reverse tcp:5000 tcp:5000 to reach the loopback catalog. This source snapshot does not include a native build project.
