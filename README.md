@@ -13,3 +13,5 @@ From frontend run node --test cart.test.js. Quantity changes update the subtotal
 ## Cap each cart line at 99 units
 
 At 99 units the add button becomes inactive. Remove one unit to enable it again.
+
+For the Android emulator, use adb reverse tcp:5000 tcp:5000 to route the sample client to the loopback API. This source demo does not include a complete native build. Run node --test backend/catalog.test.js frontend/cart.test.js from the repository root to check both parts without a phone.
