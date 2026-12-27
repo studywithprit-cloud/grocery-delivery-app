@@ -9,3 +9,7 @@ For local MongoDB set MONGO_URI and omit --demo. The server binds to loopback. C
 ## Cart demo
 
 From frontend run node --test cart.test.js. Quantity changes update the subtotal in cents and removing the last unit drops the line. Closing the app clears the cart. The mobile screens require a React Native host. For an Android emulator use adb reverse tcp:5000 tcp:5000 to reach the loopback catalog. This source snapshot does not include a native build project.
+
+## Cap each cart line at 99 units
+
+At 99 units the add button becomes inactive. Remove one unit to enable it again.
